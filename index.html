@@ -343,11 +343,11 @@ precision highp float;in vec3 P,N,W;uniform mat3 r;uniform vec3 s;uniform sample
 float band(float x,float c,float w,float e){return smoothstep(w+e,w-e*.4,abs(x-c));}
 vec3 env(vec3 d,float e){ // estudio: cielo cálido, suelo oscuro y paneles de luz
  float x=dot(d,normalize(vec3(.86,.5,.1))),y=d.y;
- vec3 c=mix(vec3(.05,.045,.03),vec3(.5,.45,.38),smoothstep(-.75,.8,y+.25*x));
- c+=vec3(.95,.87,.74)*band(x,-.15,.1,.17+e)*smoothstep(-.7,.3,d.z);
- c+=vec3(1.9,1.8,1.6)*band(x,.52,.07,.07+e);
- c+=vec3(1.1,.9,.7)*band(x,-.74,.1,.08+e);
- c+=vec3(1.7,1.6,1.45)*band(y,.8,.12,.1+e);
+ vec3 c=mix(vec3(.05,.045,.03),vec3(.44,.4,.34),smoothstep(-.75,.8,y+.25*x));
+ c+=vec3(.42,.385,.33)*band(x,-.15,.1,.26+e)*smoothstep(-.7,.3,d.z);
+ c+=vec3(.75,.7,.62)*band(x,.52,.07,.16+e);
+ c+=vec3(.5,.42,.33)*band(x,-.74,.1,.16+e);
+ c+=vec3(.65,.61,.55)*band(y,.8,.12,.18+e);
  return c;}
 float hash(vec2 q){return fract(sin(dot(q,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
